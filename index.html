@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>test</title>
+		<script src="./test.js" defer></script>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				flex-flow: column;
+			}
+			section {
+				width: 300px;
+				border: 1px solid black;
+				padding: 20px;
+			}
+			#buttonWrapper {
+				display: flex;
+				justify-content: space-between;
+			}
+
+			ul {
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+
+			#box {
+				width: 260px;
+				height: 260px;
+			}
+			#original {
+				width: 260px;
+				height: 260px;
+				background-color: blue;
+				color: white;
+				border: 1px solid red;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+			}
+			.staticPosition {
+				position: relative;
+				bottom: 260px;
+
+				div {
+					position: absolute;
+					background-color: blue;
+				}
+			}
+			.sectionHeight {
+				height: 200px;
+				overflow: scroll;
+			}
+			.relativePosition {
+				position: relative;
+				bottom: 210px;
+				left: 50px;
+
+				div {
+					position: absolute;
+					background-color: green;
+				}
+			}
+			.absolutePosition {
+				div {
+					position: absolute;
+					top: 50px;
+					left: 50px;
+					background-color: orange;
+				}
+			}
+			.fixedPosition {
+				div {
+					position: fixed;
+					top: 50px;
+					left: 50px;
+					background-color: red;
+				}
+			}
+			.stickyPosition {
+				height: 200px;
+				div {
+					position: sticky;
+					top: 50px;
+					left: 50px;
+					background-color: purple;
+				}
+			}
+			.stickyHeader {
+				position: sticky;
+				top: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<section id="buttonWrapper">
+			<button id="btnStatic">Static</button>
+			<button id="btnRelative">Relative</button>
+			<button id="btnAbsolute">Absolute</button>
+			<button id="btnFixed">Fixed</button>
+			<button id="btnSticky">Sticky</button>
+		</section>
+		<section id="static">
+			<h2 id="textDisplay">position static</h2>
+			<ul>
+				<li id="topText">top: 50px</li>
+				<li id="leftText">left: 50px</li>
+			</ul>
+			<div id="original">original</div>
+			<div id="box-wrapper" class="staticPosition">
+				<div id="box"></div>
+			</div>
+		</section>
+	</body>
+</html>
